@@ -15,7 +15,7 @@ WORKDIR /var/www
 
 COPY . .
 
-RUN composer install --optimize-autoloader
+RUN cp .env.example .env && composer install --optimize-autoloader
 
 
 RUN chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache
